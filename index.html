@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="cabecalho">
+        <h1>Painel Financeiro</h1>
+        <h2>João Ferreira - Perfil Investidor</h2>
+    </header>
+
+    <main class="container-principal">
+        
+        <section class="area-investimentos">
+            <h2>Gestão de CDB e Rendimentos</h2>
+            <p>O rendimento dos seus aportes será utilizado para amortizar as parcelas sem juros do mês.</p>
+            
+            <form>
+                <label for="descricao">Descrição do Aporte</label>
+                <input type="text" id="descricao" placeholder="Aporte Mensal Fixo">
+
+                <label for="valor">Valor R$</label>
+                <input type="number" id="valor" placeholder="300,00">
+
+                <button type="submit">Realizar Aporte</button>
+            </form>
+        </section>
+
+        <section class="area-passivos">
+            <h2>Aceleração de Dívidas e Limite</h2>
+            <p>Limite Comprometido: R$ 850,00 | Limite Disponível: R$ 1.150,00</p>
+
+            <table>
+                <tr>
+                    <td>Tênis Esportivo</td>
+                    <td>10x Sem Juros</td>
+                    <td>R$ 85,00</td>
+                </tr>
+                <tr>
+                    <td>Assinatura Anual</td>
+                    <td>12x Sem Juros</td>
+                    <td>R$ 29,90</td>
+                </tr>
+            </table>
+            
+            <button class="btn-antecipar">Antecipar Pagamento</button>
+        </section>
+
+    </main>
+</body>
+</html>
