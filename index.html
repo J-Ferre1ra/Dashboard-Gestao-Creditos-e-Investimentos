@@ -18,12 +18,12 @@
             <h2>Gestão de CDB e Rendimentos</h2>
             <p>O rendimento dos seus aportes será utilizado para amortizar as parcelas sem juros do mês.</p>
             
-            <form>
-                <label for="descricao">Descrição do Aporte</label>
-                <input type="text" id="descricao" placeholder="Aporte Mensal Fixo">
+            <form id="form-aportes">
+                <label for="descricao-aportes">Descrição do Aporte:</label>
+                <input type="text" id="descricao-aportes" placeholder="Aporte Mensal Fixo">
 
-                <label for="valor">Valor R$</label>
-                <input type="number" id="valor" placeholder="Ex: R$300,00">
+                <label for="valor-aportes">Valor do aporte (R$):</label>
+                <input type="number" id="valor-aportes" placeholder="Ex: R$300,00">
 
                 <button type="submit">Realizar Aporte</button>
             </form>
@@ -32,6 +32,20 @@
 
         <section class="area-passivos">
             <h2>Aceleração de Dívidas e Limite</h2>
+            <form id="form-dividas">
+                <label for="descricao-dividas">Descrição de Dívidas:</label>
+                <input type="text" id="descricao-divida" placeholder="Dívida">
+
+                <label for="valor-divida">Valor da dívida (R$):</label>
+                <input type="number" id="valor-divida" placeholder="Ex: R$100,00">
+
+                <label for="parcelas-dividas">Quantidade de parcelas:</label>
+                <input type="number" id="qt-parcela" placeholder="Ex: 3">
+
+                <button type="submit">Realizar Dívida</button>
+
+            </form>
+
             <p class="p-limiteComprometido"></p>
             <p class="p-limiteDisponivel"></p>
 

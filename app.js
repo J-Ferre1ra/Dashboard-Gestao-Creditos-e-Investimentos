@@ -10,17 +10,25 @@ let dividas = [
 
 const listaAportesHTML = document.querySelector('.lista-aportes');
 
-const formulario = document.querySelector('form')
+const formularioAportes = document.querySelector('#form-aportes')
 
-const inputDescricao = document.querySelector('#descricao')
+const descricaoAporte = document.querySelector('#descricao-aportes')
 
-const inputValor = document.querySelector('#valor')
+const valorAporte = document.querySelector('#valor-aportes')
 
 const tbody = document.querySelector('.lista-dividas')
 
 const limiteComprometido = document.querySelector('.p-limiteComprometido')
 
 const limiteDisponivel = document.querySelector('.p-limiteDisponivel')
+
+const formularioDividas = document.querySelector('#form-dividas')
+
+const descricaoDivida = document.querySelector('#descricao-divida')
+
+const valorDivida = document.querySelector('#valor-divida')
+
+const qtParcelas = document.querySelector('#qt-parcela')
 
 
 function renderizarAportes() {
@@ -47,11 +55,11 @@ function renderizarAportes() {
 
 renderizarAportes();
 
-formulario.addEventListener('submit', (e)=>{
+formularioAportes.addEventListener('submit', (e)=>{
     e.preventDefault()
 
-    const textoDigitado = inputDescricao.value
-    const valorDigitado = parseFloat(inputValor.value)
+    const textoDigitado = descricaoAporte.value
+    const valorDigitado = parseFloat(valorAporte.value)
 
     const novoAporte = {
         id: Date.now(),
@@ -62,8 +70,8 @@ formulario.addEventListener('submit', (e)=>{
     aportes.push(novoAporte)
     renderizarAportes()
 
-    inputDescricao.value = ''
-    inputValor.value = ''
+    descricaoAporte.value = ''
+    valorAporte.value = ''
     atualizarResumo()
 })
 
@@ -119,6 +127,29 @@ function atualizarResumo() {
 
     limiteDisponivel.textContent = `Limite Dísponivel: R$${reultadoTotalAporte}`
 }
+
+formularioDividas.addEventListener('submit', (e) =>{
+    e.preventDefault()
+
+    const textoDigitado = descricaoDivida.value
+    const parcelaDigitada = Number(qtParcelas.value)
+    const valorDigitado = parseFloat(valorDivida.value)
+
+    const novaDivida = {
+        id: Date.now(),
+        descricao: textoDigitado,
+        parcelas: `${parcelaDigitada}x Sem Juros`,
+        valor: valorDigitado
+    }
+
+    dividas.push(novaDivida)
+    renderizarDividas()
+
+    descricaoDivida.value = ''
+    valorDivida.value = ''
+    atualizarResumo()
+
+})
 
 atualizarResumo()
 renderizarDividas()
