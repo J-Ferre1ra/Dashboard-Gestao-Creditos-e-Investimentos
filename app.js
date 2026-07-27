@@ -37,9 +37,12 @@ function renderizarAportes() {
     aportes.forEach((aporte) => {
         const li = document.createElement('li');
         li.textContent = `${aporte.descricao} - R$ ${aporte.valor}`;
+        li.className = "flex justify-between items-center bg-slate-100 p-4 rounded-lg mb-2 mt-4"
+
 
         const buttonDelete = document.createElement('button')
         buttonDelete.textContent = 'Excluir'
+        buttonDelete.className = "text-red-500 hover:text-red-700 text-sm font-bold"
 
         buttonDelete.addEventListener('click', ()=>{
             aportes = aportes.filter((itemAtual) => itemAtual.id !== aporte.id)
@@ -80,9 +83,11 @@ function renderizarDividas() {
     dividas.forEach((divida) =>{
         const tr = document.createElement('tr')
         tr.innerHTML = `
-    <td>${divida.descricao}</td>
-    <td>${divida.parcelas}</td>
-    <td>R$ ${divida.valor}</td>`
+    <td class="p-3 text-slate-700">${divida.descricao}</td>
+    <td class="p-3 text-slate-700">${divida.parcelas}</td>
+    <td class="p-3 text-slate-700 font-bold">R$ ${divida.valor}</td>`
+    
+    tr.className = "border-b border-slate-200 hover:bg-slate-50 transition-colors"
 
     const tdBotao = document.createElement('td')
     
@@ -95,6 +100,7 @@ function renderizarDividas() {
         renderizarDividas()
         atualizarResumo()
     })
+    btnQuitar.className = "bg-red-100 text-red-600 px-3 py-1 rounded-md text-sm font-bold hover:bg-red-200 transition-colors"
 
     tdBotao.appendChild(btnQuitar)
     tr.appendChild(tdBotao)

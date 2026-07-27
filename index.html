@@ -4,50 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel Financeiro</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
 </head>
-<body>
-    <header class="cabecalho">
-        <h1>Painel Financeiro</h1>
-        <h2>João Ferreira - Perfil Investidor</h2>
+<body class="bg-slate-50 min-h-screen">
+
+    <header class="bg-white shadow-sm p-6">
+        <h1 class="text-center text-2xl font-bold">Painel Financeiro</h1>
+        <h2 class="text-center text-xl text-gray-800">João Ferreira - Perfil Investidor</h2>
     </header>
 
-    <main class="container-principal">
+    <main class="max-w-7xl mx-auto py-10 grid grid-cols-1 md:grid-cols-2 gap-10">
         
-        <section class="area-investimentos">
-            <h2>Gestão de CDB e Rendimentos</h2>
+        <section class="bg-white rounded-xl p-6 shadow">
+            <h2 class="text-xl font-bold mb-2">Gestão de CDB e Rendimentos</h2>
             <p>O rendimento dos seus aportes será utilizado para amortizar as parcelas sem juros do mês.</p>
             
-            <form id="form-aportes">
-                <label for="descricao-aportes">Descrição do Aporte:</label>
-                <input type="text" id="descricao-aportes" placeholder="Aporte Mensal Fixo">
+            <form class="flex flex-col gap-4" id="form-aportes">
+                <label for="descricao-aportes" class="text-sm font-medium text-slate-700">Descrição do Aporte:</label>
+                <input type="text" id="descricao-aportes" placeholder="Aporte Mensal Fixo" class="p-3 border border-slate-300 rounded-lg focus:border-blue-500 outline-none">
 
-                <label for="valor-aportes">Valor do aporte (R$):</label>
-                <input type="number" id="valor-aportes" placeholder="Ex: R$300,00">
+                <label for="valor-aportes" class="text-sm font-medium text-slate-700">Valor do aporte (R$):</label>
+                <input type="number" id="valor-aportes" placeholder="Ex: R$300,00" class="p-3 border border-slate-300 rounded-lg focus:border-blue-500 outline-none">
 
-                <button type="submit">Realizar Aporte</button>
+                <button type="submit" class="bg-blue-600 text-white font-bold p-3 rounded-lg hover:bg-blue-700 transition-colors">Realizar Aporte</button>
             </form>
             <ul class="lista-aportes"></ul>
         </section>
 
-        <section class="area-passivos">
-            <h2>Aceleração de Dívidas e Limite</h2>
-            <form id="form-dividas">
-                <label for="descricao-dividas">Descrição de Dívidas:</label>
-                <input type="text" id="descricao-divida" placeholder="Dívida">
+        <section class="bg-white rounded-xl p-6 shadow">
+            <h2 class="text-xl font-bold mb-2">Aceleração de Dívidas e Limite</h2>
+            <form class="flex flex-col gap-4" id="form-dividas">
+                <label for="descricao-dividas" class="text-sm font-medium text-slate-700">Descrição de Dívidas:</label>
+                <input type="text" id="descricao-divida" placeholder="Dívida" class="p-3 border border-slate-300 rounded-lg focus:border-blue-500 outline-none">
 
-                <label for="valor-divida">Valor da dívida (R$):</label>
-                <input type="number" id="valor-divida" placeholder="Ex: R$100,00">
+                <label for="valor-divida" class="text-sm font-medium text-slate-700">Valor da dívida (R$):</label>
+                <input type="number" id="valor-divida" placeholder="Ex: R$100,00" class="p-3 border border-slate-300 rounded-lg focus:border-blue-500 outline-none">
 
-                <label for="parcelas-dividas">Quantidade de parcelas:</label>
-                <input type="number" id="qt-parcela" placeholder="Ex: 3">
+                <label for="parcelas-dividas" class="text-sm font-medium text-slate-700">Quantidade de parcelas:</label>
+                <input type="number" id="qt-parcela" placeholder="Ex: 3" class="p-3 border border-slate-300 rounded-lg focus:border-blue-500 outline-none">
 
-                <button type="submit">Realizar Dívida</button>
+                <button type="submit" class="bg-blue-600 text-white font-bold p-3 rounded-lg hover:bg-blue-700 transition-colors">Realizar Dívida</button>
 
             </form>
 
-            <p class="p-limiteComprometido"></p>
-            <p class="p-limiteDisponivel"></p>
+            <p class="p-limiteComprometido mt-4 text-lg font-bold text-red-600"></p>
+            <p class="p-limiteDisponivel mt-4 text-lg font-bold text-green-600" ></p>
 
             <table class="tabela-passivos">
                 <tbody class="lista-dividas"></tbody>
